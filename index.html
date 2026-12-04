@@ -1,1 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOMINYON // VDB</title><link rel="icon" type="image/png" href="logo.png"><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="intrusion.css"><script defer src="app.js"></script></head><body><main><header><img src="logo.png" alt="Voodoo Boys insignia"><div><h1>KOMINYON</h1><small>VDB // PRIVATE NETWORK</small></div><span class="status">● PRIVATE NODE</span></header><p id="notice" role="status" aria-live="polite"></p><section id="login"><img class="sigil" src="logo.png" alt=""><h2>IDENTITY VERIFICATION</h2><p>AUTHORIZED PERSONNEL ONLY</p><form id="access"><label for="username">NETRUNNER ID / USERNAME</label><input id="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="2" maxlength="40" pattern="[A-Za-z0-9_\-]{2,40}"><label for="password">ACCESS KEY</label><input id="password" type="password" required autocomplete="current-password"><button>ESTABLISH CONNECTION</button></form><small>Invite-only monitored RP network. High Command may review all direct messages. Do not share real personal information.</small><a class="hacklink" href="intrusion.html">[ HACK // TEST ]</a></section><section id="network" hidden><div class="toolbar"><span id="identity"></span><button id="logout">DISCONNECT</button></div><nav><button id="commsTab" aria-pressed="true">01 // COMMS</button><button id="archiveTab" aria-pressed="false">02 // ARCHIVES</button><button id="adminTab" hidden>03 // ADMIN</button><button id="intelTab" hidden>SIGNAL INTELLIGENCE</button><button id="passwordTab">ACCESS KEY</button></nav><section id="comms"><div class="irc"><aside><h3>CHANNELS</h3><div id="rooms"></div><h3>DIRECT MESSAGES</h3><div id="peers"></div></aside><article><h2 id="roomTitle">GENERAL COMMUNICATIONS</h2><div id="messages" role="log" aria-live="polite"><p class="system">SYSTEM // Awaiting connection.</p></div><form id="send"><input id="message" aria-label="Message" placeholder="Transmit message..." maxlength="2000" required><button>TRANSMIT</button></form></article></div></section><section id="archives" hidden><h2>INTELLIGENCE ARCHIVES</h2><input id="search" aria-label="Search reports" placeholder="Search reports..."><div id="reports"></div><h3>NEW REPORT</h3><form id="newReport"><input id="reportTitle" aria-label="Report title" placeholder="Report title" required maxlength="120"><select id="category" aria-label="Category"><option>Incident</option><option>Diplomatic</option><option>Personnel</option><option>Threat assessment</option><option>Operations</option></select><select id="classification" aria-label="Classification"><option>Internal</option><option>Restricted</option></select><textarea id="reportBody" aria-label="Report content" placeholder="Report content" required maxlength="10000"></textarea><button>FILE REPORT</button></form></section><section id="adminPanel" hidden><h2>NETWORK ADMINISTRATION</h2><p class="panel-subtitle">AUTHORIZED PERSONNEL // ACCESS CONTROL</p><input id="personnelSearch" aria-label="Search personnel" placeholder="Search personnel..." autocomplete="off"><div id="members"></div><h3>ISSUE NETWORK CREDENTIALS</h3><form id="createMember"><input id="newAlias" aria-label="Username" placeholder="Username" required maxlength="40"><input id="newPassword" aria-label="Initial password" type="password" placeholder="Initial password (12+ characters)" minlength="12" required autocomplete="new-password"><select id="newRole" aria-label="Clearance level"><option value="member">Member</option><option value="admin">Administrator</option></select><button>AUTHORIZE PERSONNEL</button></form></section><section id="intelPanel" hidden><h2>SIGNAL INTELLIGENCE // C5</h2><form id="inspect"><input id="intelQuery" placeholder="Search aliases or transmissions"><button>SEARCH</button></form><div id="intelResults"></div><button id="older">OLDER RESULTS</button></section><section id="passwordPanel" hidden><h2>CHANGE ACCESS KEY</h2><form id="changePassword"><input id="oldPassword" aria-label="Current password" type="password" placeholder="Current password" required autocomplete="current-password"><input id="nextPassword" aria-label="New password" type="password" placeholder="New password (12+ characters)" minlength="12" required autocomplete="new-password"><button>UPDATE ACCESS KEY</button></form></section></section><footer><span>PACIFICA // 2080</span><span>NOU LA TOUJOU</span></footer></main></body></html>
+<!doctype html><html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KOMINYON // VDB</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="intrusion.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="logo.png" alt="Voodoo Boys insignia">
+        <div>
+          <h1>KOMINYON</h1>
+          <small>VDB // PRIVATE NETWORK</small>
+        </div>
+        <span class="status">● PRIVATE NODE</span>
+      </header>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="login">
+        <img class="sigil" src="logo.png" alt="">
+        <h2>IDENTITY VERIFICATION</h2>
+        <p>AUTHORIZED PERSONNEL ONLY</p>
+        <form id="access">
+          <label for="username">NETRUNNER ID / USERNAME</label>
+          <input id="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" minlength="2" maxlength="40" pattern="[A-Za-z0-9_\-]{2,40}">
+          <label for="password">ACCESS KEY</label>
+          <input id="password" type="password" required autocomplete="current-password">
+          <button>ESTABLISH CONNECTION</button>
+        </form>
+        <small>Invite-only monitored RP network. High Command may review all direct messages. Do not share real personal information.</small>
+        <a class="hacklink" href="intrusion.html">[ HACK // TEST ]</a>
+      </section><section id="network" hidden>
+        <div class="toolbar">
+          <span id="identity"></span>
+          <button id="logout">DISCONNECT</button>
+        </div>
+        <nav>
+          <button id="commsTab" aria-pressed="true">01 // COMMS</button>
+          <button id="archiveTab" aria-pressed="false">02 // ARCHIVES</button>
+          <button id="adminTab" hidden>03 // ADMIN</button>
+          <button id="intelTab" hidden>SIGNAL INTELLIGENCE</button>
+          <button id="passwordTab">ACCESS KEY</button>
+        </nav>
+        <section id="comms">
+          <div class="irc">
+            <aside>
+              <h3>CHANNELS</h3>
+              <div id="rooms"></div>
+              <h3>DIRECT MESSAGES</h3>
+              <div id="peers"></div>
+            </aside>
+            <article>
+              <h2 id="roomTitle">GENERAL COMMUNICATIONS</h2>
+              <div id="messages" role="log" aria-live="polite">
+                <p class="system">SYSTEM // Awaiting connection.</p>
+              </div>
+              <form id="send">
+                <input id="message" aria-label="Message" placeholder="Transmit message..." maxlength="2000" required>
+                <button>TRANSMIT</button>
+              </form>
+            </article>
+          </div>
+        </section>
+        <section id="archives" hidden>
+          <h2>INTELLIGENCE ARCHIVES</h2>
+          <input id="search" aria-label="Search reports" placeholder="Search reports...">
+          <div id="reports"></div><h3>NEW REPORT</h3>
+          <form id="newReport">
+            <input id="reportTitle" aria-label="Report title" placeholder="Report title" required maxlength="120">
+            <select id="category" aria-label="Category">
+              <option>Incident</option>
+              <option>Diplomatic</option>
+              <option>Personnel</option>
+              <option>Threat assessment</option>
+              <option>Operations</option>
+            </select>
+            <select id="classification" aria-label="Classification">
+              <option>Internal</option>
+              <option>Restricted</option>
+            </select>
+            <textarea id="reportBody" aria-label="Report content" placeholder="Report content" required maxlength="10000"></textarea>
+            <button>FILE REPORT</button>
+          </form>
+        </section>
+        <section id="adminPanel" hidden>
+          <h2>NETWORK ADMINISTRATION</h2>
+          <p class="panel-subtitle">AUTHORIZED PERSONNEL // ACCESS CONTROL</p>
+          <input id="personnelSearch" aria-label="Search personnel" placeholder="Search personnel..." autocomplete="off">
+          <div id="members"></div>
+          <h3>ISSUE NETWORK CREDENTIALS</h3>
+          <form id="createMember">
+            <input id="newAlias" aria-label="Username" placeholder="Username" required maxlength="40">
+            <input id="newPassword" aria-label="Initial password" type="password" placeholder="Initial password (12+ characters)" minlength="12" required autocomplete="new-password">
+            <select id="newRole" aria-label="Clearance level">
+              <option value="member">Member</option>
+              <option value="admin">Administrator</option>
+            </select><button>AUTHORIZE PERSONNEL</button>
+          </form>
+        </section>
+        <section id="intelPanel" hidden>
+          <h2>SIGNAL INTELLIGENCE // C5</h2>
+          <form id="inspect">
+          <input id="intelQuery" placeholder="Search aliases or transmissions">
+          <button>SEARCH</button>
+        </form>
+          <div id="intelResults"></div>
+          <button id="older">OLDER RESULTS</button>
+        </section>
+        <section id="passwordPanel" hidden>
+            <h2>CHANGE ACCESS KEY</h2>
+            <form id="changePassword">
+            <input id="oldPassword" aria-label="Current password" type="password" placeholder="Current password" required autocomplete="current-password">
+            <input id="nextPassword" aria-label="New password" type="password" placeholder="New password (12+ characters)" minlength="12" required autocomplete="new-password">
+            <button>UPDATE ACCESS KEY</button>
+          </form>
+          </section>
+      </section>
+      <footer>
+            <span>PACIFICA // 2080</span>
+            <span>NOU LA TOUJOU</span>
+          </footer>
+    </main>
+  </body>
+</html>
